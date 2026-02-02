@@ -1,0 +1,229 @@
+---
+import footerLogo from '../../assets/icons/footer_logo.svg';
+import twitterIcon from '../../assets/images/footer/twitter.png';
+import linkedinIcon from '../../assets/images/footer/in.png';
+
+export interface Props {}
+---
+
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__content">
+      <div class="footer__logo">
+        <img src={footerLogo.src} alt="Cleric" class="footer__logo-img" />
+      </div>
+
+      <div class="footer__columns">
+        <div class="footer__column">
+          <p class="footer__column-title">Cleric</p>
+          <ul class="footer__column-links">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Product</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Webinars</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__column">
+          <p class="footer__column-title">Help & Security</p>
+          <ul class="footer__column-links">
+            <li><a href="#">Trust Center</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__column">
+          <p class="footer__column-title">Use Cases</p>
+          <ul class="footer__column-links">
+            <li><a href="#">Alert Investigation</a></li>
+            <li><a href="#">Root Cause Analysis</a></li>
+            <li><a href="#">Fix Recommendation</a></li>
+            <li><a href="#">On-Call Automation</a></li>
+            <li><a href="#">Incident Triage</a></li>
+            <li><a href="#">Deployment Failures</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__social">
+        <a href="#" class="footer__social-link" aria-label="LinkedIn">
+          <img src={linkedinIcon.src} alt="LinkedIn" class="footer__social-icon" />
+        </a>
+        <a href="#" class="footer__social-link" aria-label="Twitter">
+          <img src={twitterIcon.src} alt="Twitter" class="footer__social-icon" />
+        </a>
+      </div>
+      <p class="footer__copyright">© Cleric 2025</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-text-light);
+  }
+
+  .footer__container {
+    max-width: 1192px;
+    margin: 0 auto;
+    padding: 24px 0;
+  }
+
+  .footer__content {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .footer__logo {
+    flex-shrink: 0;
+  }
+
+  .footer__logo-img {
+    width: 29px;
+    height: 33px;
+    display: block;
+  }
+
+  .footer__columns {
+    display: flex;
+    gap: var(--spacing-xl);
+    width: 888px;
+  }
+
+  .footer__column {
+    flex: 1;
+  }
+
+  .footer__column-title {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0 0 24px;
+  }
+
+  .footer__column-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer__column-links li {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .footer__column-links a {
+    font-size: var(--text-sm);
+    color: #000000;
+    text-decoration: none;
+    transition: color var(--transition-base);
+  }
+
+  .footer__column-links a:hover {
+    color: #C29CF1;
+  }
+
+  .footer__bottom {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 240px;
+  }
+
+  .footer__social {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+  }
+
+  .footer__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: opacity var(--transition-base);
+  }
+
+  .footer__social-link:hover {
+    opacity: 0.7;
+  }
+
+  .footer__social-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .footer__copyright {
+    font-size: var(--text-sm);
+    color: #6b6b6b;
+    margin: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .footer__container {
+      padding: 24px 24px;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .footer__content {
+      gap: var(--spacing-lg);
+    }
+
+    .footer__columns {
+      gap: var(--spacing-lg);
+    }
+
+    .footer__bottom {
+      gap: 120px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer {
+      padding: var(--spacing-xl) 0 24px;
+    }
+
+    .footer__container {
+      padding: 0 var(--spacing-sm);
+    }
+
+    .footer__content {
+      flex-direction: column;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer__columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+      width: 100%;
+    }
+
+    .footer__column:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .footer__column:last-child .footer__column-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xs) 24px;
+      column-gap: 24px;
+    }
+
+    .footer__bottom {
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+</style>
+

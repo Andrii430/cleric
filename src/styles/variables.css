@@ -1,0 +1,45 @@
+:root {
+  /* Colors */
+  --color-primary: #E1DEFE;
+  --color-text-primary: #313131;
+  --color-text-light: #ffffff;
+  --color-bg-dark: rgba(0, 0, 0, 0.1);
+  --color-border-light: rgba(255, 255, 255, 0.6);
+  
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 32px;
+  --spacing-lg: 48px;
+  --spacing-xl: 64px;
+  --spacing-2xl: 128px;
+  
+  /* Typography */
+  --font-primary: 'Cleric Sans Text', sans-serif;
+  --font-heading: 'GT Alpina', serif;
+  --font-mono: 'GT America Mono', monospace;
+  
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  --text-2xl: 40px;
+  --text-3xl: 56px;
+  --text-4xl: 72px;
+  
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 999px;
+  
+  /* Shadows */
+  --shadow-sm: 0px 3px 3px rgba(39, 43, 49, 0.08);
+  --shadow-md: 0px 3px 20px rgba(39, 43, 49, 0.1);
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.6s ease-out;
+}
+

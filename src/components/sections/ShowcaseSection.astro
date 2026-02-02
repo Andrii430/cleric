@@ -1,0 +1,335 @@
+---
+/**
+ * ShowcaseSection Component
+ * Showcase section showing Cleric in action
+ * @component
+ */
+import img1 from '../../assets/images/in-action/in-action_img1.png';
+import img2 from '../../assets/images/in-action/in-action_img2.png';
+import img3 from '../../assets/images/in-action/in-action_img3.png';
+import img4 from '../../assets/images/in-action/in-action_img4.png';
+import Badge from '../common/Badge.astro';
+import SectionTitle from '../common/SectionTitle.astro';
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = 'Things break. Cleric investigates.',
+  subtitle = "While you're still reading the alert, Cleric's already three steps into the investigation."
+} = Astro.props;
+---
+
+<section id="in-action" class="showcase">
+  <div class="showcase__container">
+    <div class="showcase__header">
+      <Badge label="Cleric in action" />
+      <SectionTitle title={title} subtitle={subtitle} align="center" />
+    </div>
+
+    <div class="showcase__rows">
+      <div class="showcase__row showcase__row--first">
+        <div class="showcase__row-text">
+          <h3 class="showcase__row-title">Skip straight to the answer</h3>
+          <p class="showcase__row-body">
+            Cleric automatically investigates alerts and delivers root cause analysis so you know exactly what's
+            wrong and whether to act.
+          </p>
+        </div>
+        <div class="showcase__row-image">
+          <img src={img1.src} alt="PagerDuty alert and Cleric investigation card" />
+        </div>
+      </div>
+
+      <div class="showcase__row showcase__row--reverse showcase__row--second">
+        <div class="showcase__row-text">
+          <h3 class="showcase__row-title">Trust but verify</h3>
+          <p class="showcase__row-body">
+            See exactly how Cleric reached its conclusions so you can trust the diagnosis and move to resolution.
+          </p>
+        </div>
+        <div class="showcase__row-image">
+          <img src={img2.src} alt="Cleric investigation detail tree" />
+        </div>
+      </div>
+
+      <div class="showcase__row showcase__row--third">
+        <div class="showcase__row-text">
+          <h3 class="showcase__row-title">Ship a fix</h3>
+          <p class="showcase__row-body">
+            Work with Cleric to ship fixes by asking questions, giving instructions, and collaborating until the
+            issue is resolved.
+          </p>
+        </div>
+        <div class="showcase__row-image">
+          <img src={img3.src} alt="Cleric Slack thread about deploying a fix" />
+        </div>
+      </div>
+
+      <div class="showcase__row showcase__row--reverse showcase__row--fourth">
+        <div class="showcase__row-text">
+          <h3 class="showcase__row-title">Learns from failure</h3>
+          <p class="showcase__row-body">
+            Engineers leave, context doesn't. Every resolution becomes institutional knowledge your whole team
+            can use.
+          </p>
+        </div>
+        <div class="showcase__row-image">
+          <img src={img4.src} alt="Cleric memory saved card" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .showcase {
+    padding: 120px 0 80px;
+    background: var(--color-text-light);
+  }
+
+  .showcase__container {
+    max-width: 1192px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 var(--spacing-md);
+  }
+
+  .showcase__header {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .showcase__header :global(.section-title) {
+    text-align: center;
+  }
+
+  .showcase__header :global(.section-title__heading),
+  .showcase__header :global(.section-title__subtitle) {
+    text-align: center;
+  }
+
+  .showcase__rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .showcase__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #f8f8f8 0%, #f7f9fa 100%);
+    border: 1px solid #EAEAEA;
+  }
+
+  .showcase__row--first {
+    padding: 30px 40px 0 40px;
+  }
+
+  .showcase__row--second {
+    padding: 10px 40px 10px 0;
+  }
+
+  .showcase__row--third {
+    padding: 10px 0 10px 40px;
+  }
+
+  .showcase__row--fourth {
+    padding: 10px 40px 0 40px;
+  }
+
+  .showcase__row--fourth .showcase__row-text {
+    max-width: 460px;
+  }
+
+  .showcase__row--fourth .showcase__row-title {
+    max-width: 400px;
+  }
+
+  .showcase__row--reverse {
+    direction: rtl;
+  }
+
+  .showcase__row--reverse > * {
+    direction: ltr;
+  }
+
+  .showcase__row-text {
+    text-align: left;
+    max-width: 400px;
+  }
+
+  .showcase__row-title {
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin: 0 0 20px;
+    line-height: 120%;
+    max-width: 300px;
+  }
+
+  .showcase__row-body {
+    font-size: var(--text-lg);
+    color: #6B6B6B;
+    margin: 0;
+    line-height: 140%;
+  }
+
+  .showcase__row-image {
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .showcase__row--reverse .showcase__row-image {
+    justify-content: flex-start;
+  }
+
+  .showcase__row-image img {
+    display: block;
+    max-width: 100%;
+    width: 600px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .showcase__row-image::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .showcase__row--first .showcase__row-image::after {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 712px;
+    max-width: 100%;
+    height: 120px;
+    background: linear-gradient(180deg, rgba(248, 248, 248, 0) 0%, #F8F8F8 100%);
+  }
+
+  .showcase__row--third .showcase__row-image::after {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 120px;
+    height: 100%;
+    background: linear-gradient(270deg, #f8f8f8 0%, rgba(248, 248, 248, 0) 100%);
+  }
+
+  .showcase__row--second .showcase__row-image::after,
+  .showcase__row--fourth .showcase__row-image::after {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 120px;
+    height: 100%;
+    background: linear-gradient(90deg, #f8f8f8 0%, rgba(248, 248, 248, 0) 100%);
+  }
+
+  @media (max-width: 1200px) {
+    .showcase {
+      padding: 100px 24px 60px 24px;
+    }
+
+    .showcase__container {
+      max-width: 100%;
+    }
+
+    .showcase__row {
+      padding: 20px 24px;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .showcase__row-text {
+      padding: 0;
+    }
+
+    .showcase__row-image img {
+      width: 480px;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .showcase {
+      padding: 120px 96px 60px 96px;
+    }
+
+    .showcase__container {
+      text-align: left;
+    }
+
+    .showcase__header :global(.section-title) {
+      text-align: left !important;
+    }
+
+    .showcase__header :global(.section-title__heading),
+    .showcase__header :global(.section-title__subtitle) {
+      text-align: left !important;
+    }
+
+    .showcase__row,
+    .showcase__row--reverse {
+      flex-direction: column;
+      padding: var(--spacing-md) !important;
+      max-width: 642px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .showcase__row-text {
+      text-align: left;
+      margin-bottom: 24px;
+      max-width: none;
+      padding: 0 !important;
+    }
+
+    .showcase__row-image {
+      justify-content: center;
+    }
+
+    .showcase__row-title {
+      font-size: var(--text-2xl);
+      max-width: none;
+    }
+
+    .showcase__row-body {
+      font-size: var(--text-lg);
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .showcase {
+      padding: 80px var(--spacing-sm) 40px var(--spacing-sm);
+    }
+
+    .showcase__container {
+      text-align: left;
+    }
+
+    .showcase__header :global(.section-title) {
+      text-align: left !important;
+    }
+
+    .showcase__header :global(.section-title__heading),
+    .showcase__header :global(.section-title__subtitle) {
+      text-align: left !important;
+    }
+
+    .showcase__row-title {
+      font-size: var(--spacing-md);
+    }
+
+    .showcase__row-body {
+      font-size: var(--text-base);
+    }
+  }
+</style>

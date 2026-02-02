@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Banner from '../components/layout/Banner.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+import HeroSection from '../components/sections/HeroSection.astro';
+import FeaturesSection from '../components/sections/FeaturesSection.astro';
+import AboutSection from '../components/sections/AboutSection.astro';
+import ShowcaseSection from '../components/sections/ShowcaseSection.astro';
+import TechSection from '../components/sections/TechSection.astro';
+import SecuritySection from '../components/sections/SecuritySection.astro';
+import PartnersSection from '../components/sections/PartnersSection.astro';
+import CTASection from '../components/sections/CTASection.astro';
+---
+
+<BaseLayout 
+  title="Cleric AI - Self-Learning AI SRE" 
+  description="AI-powered solutions that learn from your engineers"
+>
+  <Banner />
+  <Header />
+  
+  <main>
+    <HeroSection />
+    <FeaturesSection />
+    <AboutSection />
+    <ShowcaseSection />
+    <TechSection />
+    <SecuritySection />
+    <PartnersSection />
+    <CTASection />
+  </main>
+  
+  <Footer />
+</BaseLayout>

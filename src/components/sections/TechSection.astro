@@ -1,0 +1,318 @@
+---
+/**
+ * TechSection Component
+ * Technical section showing under the hood features
+ * @component
+ */
+import img1 from '../../assets/images/under-the-hood/enviroments_img1.png';
+import img2 from '../../assets/images/under-the-hood/enviroments_img2.png';
+import img3 from '../../assets/images/under-the-hood/enviroments_img3.png';
+import Badge from '../common/Badge.astro';
+import SectionTitle from '../common/SectionTitle.astro';
+---
+
+<section id="under-the-hood" class="tech">
+	<div class="tech__container">
+		<div class="tech__header">
+			<Badge label="Under the hood" />
+			<SectionTitle 
+				title="Simple on the surface. Serious underneath." 
+				subtitle="Three purpose-built systems that turn alerts into answers—and make every investigation faster than the last."
+				align="center" 
+			/>
+		</div>
+
+		<div class="tech__features">
+			<div class="tech__feature">
+				<h3 class="tech__feature-title">Maps your world</h3>
+				<p class="tech__feature-description">
+					Services, dependencies, and ownership mapped automatically. When something breaks, Cleric knows where to look.
+				</p>
+				<div class="tech__feature-image">
+					<img src={img1.src} alt="Maps your world" />
+				</div>
+			</div>
+
+			<div class="tech__feature">
+				<h3 class="tech__feature-title">Tests every theory</h3>
+				<p class="tech__feature-description">
+					Correlates signals, tests hypotheses in parallel, tracks confidence. Systematic elimination, not guesswork.
+				</p>
+				<div class="tech__feature-image">
+					<img src={img2.src} alt="Tests every theory" />
+				</div>
+			</div>
+		</div>
+
+		<div class="tech__feature tech__feature--bottom">
+			<h3 class="tech__feature-title">Compounds over time</h3>
+			<p class="tech__feature-description">
+				Every fix teaches Cleric something new. Patterns and context accumulate automatically.
+			</p>
+			<div class="tech__feature-image">
+				<img src={img3.src} alt="Compounds over time" />
+			</div>
+		</div>
+
+		<div class="tech__cta">
+			<button class="tech__button">Explore Full Platform</button>
+		</div>
+	</div>
+</section>
+
+<style>
+	.tech {
+		padding: 80px 0 160px 0;
+		background: #ffffff;
+	}
+
+	.tech__container {
+		max-width: 1192px;
+		margin: 0 auto;
+		text-align: center;
+	}
+
+	.tech__header {
+		margin-bottom: 64px;
+	}
+
+	.tech__header :global(.section-title__heading) {
+		font-size: 48px;
+		font-weight: 400;
+		color: #313131;
+		margin: 0 0 8px;
+	}
+
+	.tech__header :global(.section-title__subtitle) {
+		font-size: 24px;
+		color: #6b6b6b;
+		max-width: 860px;
+		margin: 0 auto;
+		opacity: 1;
+		text-align: center;
+	}
+
+	.tech__header :global(.section-title__heading) {
+		text-align: center;
+	}
+
+	.tech__header :global(.badge) {
+		padding: 8px 16px;
+		font-size: 14px;
+		margin-bottom: 24px;
+	}
+
+	.tech__features {
+		display: flex;
+		gap: 24px;
+		margin-bottom: 24px;
+	}
+
+	.tech__feature {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		text-align: center;
+		justify-content: space-between;
+		background: #F7F9FA;
+		border-radius: 16px;
+		border: 1px solid #EAEAEA;
+		padding: 48px 48px 16px 48px;
+		flex: 1;
+	}
+
+	.tech__feature--bottom {
+		margin: 0 auto 40px;
+		height: 480px;
+		overflow: hidden;
+		max-width: 100%;
+	}
+
+	.tech__feature-title {
+		font-size: 32px;
+		font-weight: 400;
+		color: #313131;
+		margin: 0 0 16px;
+	}
+
+	.tech__feature-description {
+		font-size: 18px;
+		color: #313131;
+		margin: 0 0 24px;
+		max-width: 100%;
+		text-align: left;
+		line-height: 1.4;
+		max-width: 512px;
+	}
+
+	.tech__feature-image {
+		width: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.tech__feature-image img {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+		object-fit: contain;
+	}
+
+	.tech__features .tech__feature:nth-child(2) .tech__feature-image::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		background:
+			linear-gradient(270deg, #f8f8f8 0%, rgba(248, 248, 248, 0) 100%) right center / 120px 100% no-repeat,
+			linear-gradient(0deg, #f8f8f8 0%, rgba(248, 248, 248, 0) 100%) center bottom / 100% 120px no-repeat,
+			linear-gradient(90deg, #f8f8f8 0%, rgba(248, 248, 248, 0) 100%) left center / 120px 100% no-repeat;
+	}
+
+	.tech__feature--bottom .tech__feature-image {
+		margin-left: -48px;
+		margin-right: -48px;
+		margin-bottom: -20px;
+		width: calc(100% + 96px);
+	}
+
+	.tech__cta {
+		display: flex;
+		justify-content: center;
+	}
+
+	.tech__button {
+		padding: 10px 24px;
+		border-radius: 999px;
+		background: #000000;
+		color: #ffffff;
+		font-size: 15px;
+		font-weight: 500;
+		border: none;
+		cursor: pointer;
+		transition: background 0.3s;
+	}
+
+	.tech__button:hover {
+		background: rgba(0, 0, 0, 0.8);
+	}
+
+	@media (max-width: 1200px) {
+		.tech__features {
+			max-width: 900px;
+			margin: 0 auto 24px;
+		}
+
+		.tech__feature--bottom {
+			max-width: 900px;
+			margin: 0 auto 40px;
+		}
+	}
+
+	@media (max-width: 992px) {
+		.tech {
+			padding: 60px 96px 60px 96px;
+		}
+
+		.tech__container {
+			text-align: left;
+		}
+
+		.tech__header :global(.section-title) {
+			text-align: left !important;
+		}
+
+		.tech__header :global(.section-title__heading) {
+			font-size: 40px !important;
+			text-align: left !important;
+		}
+
+		.tech__header :global(.section-title__subtitle) {
+			font-size: 16px !important;
+			text-align: left !important;
+			margin: 0;
+		}
+
+		.tech__header :global(.badge) {
+			font-size: 13px;
+		}
+
+		.tech__features {
+			flex-direction: column;
+			gap: 24px;
+		}
+
+		.tech__feature {
+			padding: 32px 32px 16px 32px;
+		}
+
+		.tech__feature--bottom {
+			padding: 32px 32px 16px 32px;
+			justify-content: flex-start;
+			height: auto;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.tech {
+			padding: 40px 16px 40px 16px;
+		}
+
+		.tech__container {
+			padding: 0;
+			text-align: left;
+		}
+
+		.tech__header :global(.section-title) {
+			text-align: left !important;
+		}
+
+		.tech__header :global(.section-title__heading) {
+			font-size: 32px !important;
+			text-align: left !important;
+		}
+
+		.tech__header :global(.section-title__subtitle) {
+			text-align: left !important;
+		}
+
+		.tech__header :global(.section-title__subtitle) {
+			font-size: 16px !important;
+		}
+
+		.tech__header :global(.badge) {
+			font-size: 12px;
+		}
+
+		.tech__feature-title {
+			font-size: 24px;
+		}
+
+		.tech__feature-description {
+			font-size: 16px;
+		}
+
+		.tech__features {
+			flex-direction: column;
+			gap: 24px;
+		}
+
+		.tech__feature {
+			padding: 24px 24px 16px 24px;
+		}
+
+		.tech__feature--bottom {
+			padding: 24px 24px 16px 24px;
+			justify-content: flex-start;
+			height: auto;
+		}
+	}
+</style>
+

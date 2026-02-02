@@ -1,0 +1,135 @@
+---
+import closeIcon from '../../assets/icons/close.svg';
+
+export interface Props {}
+---
+
+<div id="top-banner" class="banner">
+  <div class="banner__container">
+    <div class="banner__content">
+      <p>
+        <span class="banner__text">Cleric Named a Gartner® Cool Vendor 2025 in AI for SRE and Observability.</span>
+        <span class="banner__link">Find out more</span>
+      </p>
+    </div>
+    <button class="banner__close" id="banner-close" aria-label="Close banner">
+      <img src={closeIcon.src} alt="Close" />
+    </button>
+  </div>
+</div>
+
+<style>
+  .banner {
+    background-color: black;
+    color: var(--color-text-light);
+    padding: var(--spacing-xs) 0;
+    position: relative;
+    z-index: 999;
+    animation: slideDown var(--transition-base);
+    font-family: var(--font-primary);
+  }
+
+  .banner__container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  @keyframes slideDown {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .banner__content {
+    flex: 1;
+    text-align: center;
+    font-size: var(--text-sm);
+  }
+
+  .banner__content p {
+    margin: 0;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .banner__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .banner__link {
+    color: #C29CF1;
+    text-decoration: underline;
+    flex-shrink: 0;
+  }
+
+  .banner__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    line-height: 1;
+    transition: opacity var(--transition-fast);
+    margin-left: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .banner__close img {
+    width: 9px;
+    height: 9px;
+  }
+
+  @media (max-width: 768px) {
+    .banner__container {
+      justify-content: flex-start;
+      padding: 0 var(--spacing-sm);
+    }
+
+    .banner__content {
+      text-align: left;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .banner__content p {
+      font-size: var(--text-sm);
+      display: flex;
+    }
+
+    .banner__text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .banner__close {
+      margin-left: 0.5rem;
+      flex-shrink: 0;
+    }
+  }
+</style>
+
+<script>
+  const banner = document.getElementById('top-banner');
+  const closeBtn = document.getElementById('banner-close');
+
+  if (closeBtn && banner) {
+    closeBtn.addEventListener('click', () => {
+      banner.style.display = 'none';
+    });
+  }
+</script>
+

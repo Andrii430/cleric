@@ -1,0 +1,23 @@
+---
+export interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className = '' } = Astro.props;
+---
+
+<span class={`badge ${className}`.trim()}>{label}</span>
+
+<style>
+  .badge {
+    padding: 4px 12px;
+    background: #e0e0e0;
+    border-radius: var(--radius-sm);
+    color: #6b6b6b;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    display: inline-block;
+  }
+</style>
+

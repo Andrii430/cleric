@@ -1,0 +1,166 @@
+---
+/**
+ * CTASection Component
+ * Call to action section
+ * @component
+ */
+import ctaImage from '../../assets/images/cta/Blanka_blue_sky.jpg';
+import BaseButton from '../common/BaseButton.astro';
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  subtitleMobile?: string;
+}
+
+const {
+  title = 'Unblock your engineers. Start in minutes.',
+  subtitle = 'Setup takes minutes. Read-only by default.',
+  subtitleMobile = 'Connect with a scoped, read-only service account. No code changes.'
+} = Astro.props;
+---
+
+<section id="cta" class="cta">
+  <div class="container">
+    <div class="cta__content" style={`background-image: url(${ctaImage.src});`}>
+      <div class="cta__text">
+        <h2 class="cta__title">
+          <span class="cta__title-line">Unblock your engineers.</span>
+          <span class="cta__title-line">Start in minutes.</span>
+        </h2>
+        <p class="cta__description">
+          <span class="cta__description-desktop">{subtitle}</span>
+          <span class="cta__description-mobile">{subtitleMobile}</span>
+        </p>
+        <div class="cta__buttons">
+          <BaseButton variant="primary" class="cta__btn">Start for free</BaseButton>
+          <BaseButton variant="outline" class="cta__btn">Request Demo</BaseButton>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding: var(--spacing-xl) 0;
+    background: var(--color-text-light);
+  }
+
+  .cta__content {
+    display: flex;
+    align-items: center;
+    background-size: 125%;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 16px;
+    padding: var(--spacing-2xl);
+    position: relative;
+    min-height: 500px;
+    max-width: 80%;
+    margin: 0 auto;
+  }
+
+  .cta__content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, #0C182F 0%, #0C182F 100%);
+    opacity: 0.2;
+    border-radius: 16px;
+    z-index: 1;
+  }
+
+  .cta__text {
+    flex: 1;
+    color: var(--color-text-light);
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta__title {
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    color: var(--color-text-light);
+    margin: 0 0 var(--spacing-sm);
+    line-height: 1.2;
+    letter-spacing: -3%;
+  }
+
+  .cta__title-line {
+    display: block;
+  }
+
+  .cta__description {
+    font-size: var(--text-xl);
+    color: var(--color-text-light);
+    margin: 0 0 var(--spacing-lg);
+    max-width: 480px;
+  }
+
+  .cta__description-mobile {
+    display: none;
+  }
+
+  .cta__buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  .cta__btn {
+    width: 190px;
+  }
+
+  @media (max-width: 1200px) {
+    .cta__content {
+      background-size: cover;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .cta__description-desktop {
+      display: none;
+    }
+
+    .cta__description-mobile {
+      display: inline;
+    }
+
+    .cta__content {
+      padding: 160px 48px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cta {
+      padding: var(--spacing-sm) 0;
+    }
+
+    .cta__content {
+      padding: var(--spacing-md) 24px;
+      background-size: cover;
+    }
+
+    .cta__title {
+      font-size: 36px;
+    }
+
+    .cta__description {
+      font-size: 20px;
+    }
+
+    .cta__buttons {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .cta__btn {
+      width: 100%;
+    }
+  }
+</style>
+

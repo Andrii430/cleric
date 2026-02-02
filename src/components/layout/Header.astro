@@ -1,0 +1,286 @@
+---
+import logo from '../../assets/icons/logo.svg';
+import menuIcon from '../../assets/icons/Button_menu.svg';
+import BaseButton from '../common/BaseButton.astro';
+
+export interface Props {}
+---
+
+<nav class="header">
+  <div class="header__container">
+
+    <div class="header__brand">
+      <a href="/" aria-label="Cleric.ai home">
+        <img src={logo.src} alt="Cleric.ai" class="header__logo" />
+      </a>
+    </div>
+
+    <div class="header__nav">
+      <a href="#product" class="header__link">Product</a>
+      <button class="header__link header__link--dropdown" type="button">
+        Solutions
+        <span class="header__chevron"></span>
+      </button>
+      <button class="header__link header__link--dropdown" type="button">
+        Resources
+        <span class="header__chevron"></span>
+      </button>
+      <a href="#about" class="header__link">About</a>
+      <a href="#careers" class="header__link">Careers</a>
+      <BaseButton variant="outline" size="sm" id="try-it-out-btn">Request Demo</BaseButton>
+    </div>
+    <button class="header__menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+      <img src={menuIcon.src} alt="Menu" class="header__menu-icon" />
+    </button>
+  </div>
+</nav>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: none;
+    transition: all var(--transition-base);
+  }
+
+  .header.scrolled {
+    background: var(--color-text-light);
+  }
+
+  .header__container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: var(--spacing-xs);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* === Logo === */
+  .header__brand .header__logo {
+    display: block;
+    height: 24px;
+    width: auto;
+    transition: filter var(--transition-base);
+  }
+
+  .header.scrolled .header__brand .header__logo {
+    filter: brightness(0);
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+
+  .header__link {
+    background: transparent;
+    border: none;
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: var(--text-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: color var(--transition-fast);
+    cursor: pointer;
+  }
+
+  .header.scrolled .header__link {
+    color: var(--color-text-primary);
+  }
+
+  .header__link:hover {
+    color: #C29CF1;
+  }
+
+  .header__link--dropdown .header__chevron {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-left: 1.5px solid var(--color-text-light);
+    border-bottom: 1.5px solid var(--color-text-light);
+    transform: rotate(-45deg) translateY(-1px);
+    transition: border-color var(--transition-fast);
+  }
+
+  .header.scrolled .header__link--dropdown .header__chevron {
+    border-left-color: var(--color-text-primary);
+    border-bottom-color: var(--color-text-primary);
+  }
+
+  .header__link:hover .header__chevron {
+    border-left-color: #C29CF1;
+    border-bottom-color: #C29CF1;
+  }
+
+
+  .header__menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header__menu-icon {
+    width: 24px;
+    height: 24px;
+    display: block;
+    transition: filter var(--transition-base);
+  }
+
+  @media (max-width: 992px) {
+    .header__container {
+      padding: var(--spacing-xs) 36px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header__container {
+      padding: var(--spacing-sm);
+      justify-content: space-between;
+    }
+
+    .header__nav {
+      display: flex;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      background: white;
+      flex-direction: column;
+      padding: 2rem;
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      z-index: 999;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: max-height var(--transition-base), opacity var(--transition-base), transform var(--transition-base), padding var(--transition-base);
+      pointer-events: none;
+    }
+
+    .header__nav.open {
+      max-height: 600px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .header__nav .header__link,
+    .header__nav .header__link--dropdown {
+      color: var(--color-text-primary);
+      justify-content: flex-start;
+    }
+
+    .header__nav .header__link--dropdown .header__chevron {
+      border-left-color: var(--color-text-primary);
+      border-bottom-color: var(--color-text-primary);
+    }
+
+    .header__nav .btn,
+    .header__nav .btn--outline,
+    .header__nav #try-it-out-btn {
+      padding: 14px var(--spacing-xl);
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: var(--text-lg);
+      width: 100%;
+      min-width: 280px;
+      max-width: 100%;
+      justify-content: center;
+      background: var(--color-text-primary) !important;
+      color: var(--color-text-light) !important;
+      border: none !important;
+      backdrop-filter: none !important;
+      transition: all 0.3s ease;
+    }
+
+    .header__nav .btn:hover,
+    .header__nav .btn--outline:hover,
+    .header__nav #try-it-out-btn:hover {
+      background: rgba(49, 49, 49, 0.9) !important;
+      color: var(--color-text-light) !important;
+    }
+
+    .header__menu-toggle {
+      display: flex;
+    }
+
+    .header.scrolled .header__menu-icon {
+      filter: brightness(0);
+    }
+  }
+</style>
+
+<style is:global>
+  .header.scrolled .header__nav .btn--outline,
+  .header.scrolled .header__nav .btn--outline {
+    background: var(--color-text-primary) !important;
+    color: var(--color-text-light) !important;
+    border-color: var(--color-text-primary) !important;
+    backdrop-filter: none !important;
+  }
+
+  .header.scrolled .header__nav .btn--outline:hover {
+    background: rgba(49, 49, 49, 0.9) !important;
+    color: var(--color-text-light) !important;
+  }
+
+  @media (max-width: 768px) {
+    .header__nav #try-it-out-btn,
+    .header__nav .btn--outline,
+    .header.scrolled .header__nav .btn--outline {
+      background: var(--color-text-primary) !important;
+      color: var(--color-text-light) !important;
+      border-color: var(--color-text-primary) !important;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('.header');
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+  const headerNav = document.querySelector('.header__nav');
+
+  if (header) {
+    const handleScroll = () => {
+      if (window.scrollY > 600) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+  }
+
+  if (mobileMenuToggle && headerNav) {
+    mobileMenuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      headerNav.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (headerNav.classList.contains('open')) {
+        const target = e.target as HTMLElement;
+        if (!headerNav.contains(target) && !mobileMenuToggle.contains(target)) {
+          headerNav.classList.remove('open');
+        }
+      }
+    });
+  }
+
+</script>
+

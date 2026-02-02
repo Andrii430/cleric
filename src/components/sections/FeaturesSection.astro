@@ -1,0 +1,354 @@
+---
+/**
+ * FeaturesSection Component
+ * Features section with metrics and testimonial
+ * @component
+ */
+import featurePerson from '../../assets/images/features/feature_person.png';
+import BlaBlaCarLogo from '../../assets/icons/BlaBlaCar.svg';
+import BaseButton from '../common/BaseButton.astro';
+
+export interface Props {}
+---
+
+<section id="features" class="features">
+  <div class="container">
+    <div class="features__metrics">
+      <div class="features__metric">
+        <div class="features__metric-value">5 min</div>
+        <div class="features__metric-label">Time to Root Cause</div>
+      </div>
+      <div class="features__metric">
+        <div class="features__metric-value">92%</div>
+        <div class="features__metric-label">Actionable Findings</div>
+      </div>
+      <div class="features__metric">
+        <div class="features__metric-value">200,000+</div>
+        <div class="features__metric-label">Production-Grade Investigations</div>
+      </div>
+    </div>
+
+    <div class="features__testimonial">
+      <div class="features__testimonial-inner">
+        <div class="features__person-wrapper">
+          <img src={featurePerson.src} alt="Maxime Fouilleul" class="features__person-photo" />
+        </div>
+        <div class="features__testimonial-content">
+          <p class="features__quote">
+            "I see Cleric functioning as an SRE companion for our Software Engineers. If one team has
+            already solved an alert, we can apply that knowledge elsewhere."
+          </p>
+          <div class="features__company">
+            <img src={BlaBlaCarLogo.src} alt="BlaBlaCar" class="features__company-logo" />
+          </div>
+          <div class="features__author">
+            <div class="features__author-info">
+              <div class="features__person-wrapper-mobile">
+                <img src={featurePerson.src} alt="Maxime Fouilleul" class="features__person-photo-mobile" />
+              </div>
+              <div class="features__author-text">
+                <div class="features__author-name">Maxime Fouilleul</div>
+                <div class="features__author-role">Head of Infrastructure &amp; Operations | BlaBlaCar</div>
+              </div>
+            </div>
+            <BaseButton variant="primary" size="sm">Read case study</BaseButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* === Base Styles === */
+  .features {
+    padding: 0 auto;
+    background: var(--color-text-light);
+  }
+
+  /* === Metrics === */
+  .features__metrics {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    padding: 80px 0 40px 0;
+    gap: var(--spacing-lg);
+  }
+
+  .features__metric {
+    flex: 1;
+  }
+
+  .features__metric-value {
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+
+  .features__metric-label {
+    font-size: var(--text-lg);
+    color: var(--color-text-primary);
+  }
+
+  /* === Testimonial === */
+  .features__testimonial {
+    background: linear-gradient(90deg, #f8f8f8 0%, #f7f9fa 100%);
+    border-radius: 16px;
+    border: 1px solid #EAEAEA;
+    margin: 40px 0 var(--spacing-2xl) 0;
+    max-width: 100%;
+  }
+
+  .features__testimonial-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .features__person-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    flex: 0 0 320px;
+    height: 320px;
+    overflow: hidden;
+  }
+
+  .features__person-photo {
+    width: 500px;
+    max-width: none;
+    transform: translateY(100px);
+  }
+
+  .features__person-wrapper-mobile {
+    display: none;
+  }
+
+  .features__testimonial-content {
+    flex: 1;
+    text-align: left;
+    padding: 0 var(--spacing-md) 0 50px;
+  }
+
+  .features__quote {
+    margin: 0 0 40px;
+    font-size: 30px;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+  }
+
+  .features__company {
+    margin-bottom: 24px;
+  }
+
+  .features__company-logo {
+    height: 24px;
+    width: auto;
+    display: block;
+  }
+
+  .features__author-name {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .features__author-role {
+    font-size: var(--text-lg);
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .features__author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .features__author-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* === Responsive === */
+  @media (max-width: 1200px) {
+    .features__testimonial {
+      margin: 40px 48px var(--spacing-2xl) 48px;
+      padding: var(--spacing-md) 0;
+    }
+
+    .features__person-wrapper {
+      flex: 0 0 340px;
+      height: 340px;
+    }
+
+    .features__person-photo {
+      width: 540px;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .features__metrics {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--spacing-md);
+    }
+
+    .features__metric {
+      flex: 0 1 calc(50% - var(--spacing-sm));
+      min-width: 200px;
+    }
+
+    .features__metric-value {
+      font-size: 40px;
+    }
+
+    .features__metric:nth-child(3) {
+      flex: 0 1 100%;
+      text-align: center;
+    }
+
+    .features__testimonial {
+      margin: 60px 96px var(--spacing-2xl) 96px;
+    }
+
+    .features__testimonial-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--spacing-md);
+    }
+
+    .features__company {
+      margin-bottom: 40px;
+      order: 1;
+    }
+
+    .features__person-wrapper {
+      display: none;
+    }
+
+    .features__testimonial-content {
+      padding: 0;
+      width: 100%;
+    }
+
+    .features__quote {
+      font-size: 28px;
+      margin-bottom: 24px;
+      order: 2;
+    }
+
+    .features__author {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: 100%;
+      justify-content: flex-start;
+      order: 3;
+    }
+
+    .features__author-info {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .features__person-wrapper-mobile {
+      width: 72px;
+      height: 72px;
+      flex: 0 0 72px;
+      background: var(--color-text-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-right: var(--spacing-xs);
+    }
+
+    .features__author-text {
+      margin-right: var(--spacing-sm);
+    }
+
+    .features__person-photo-mobile {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .features__metrics {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .features__metric {
+      flex: 1;
+    }
+
+    .features__metric-value {
+      font-size: var(--spacing-md);
+    }
+
+    .features__metric-label {
+      font-size: var(--text-base);
+    }
+
+    .features__metric:nth-child(3) {
+      flex: 1;
+    }
+
+    .features__testimonial {
+      margin: 40px var(--spacing-sm) var(--spacing-xl) var(--spacing-sm);
+    }
+
+    .features__testimonial-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px;
+    }
+
+    .features__quote {
+      font-size: var(--text-xl);
+      margin-bottom: 40px;
+    }
+
+    .features__person-wrapper {
+      justify-content: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .features__testimonial-content {
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .features__company {
+      margin-bottom: 24px;
+    }
+
+    .features__author {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .features__author-info {
+      width: 100%;
+    }
+
+    .features__person-wrapper-mobile {
+      margin-right: var(--spacing-xs);
+    }
+
+    .features__author-text {
+      margin-right: 0;
+    }
+  }
+</style>
+

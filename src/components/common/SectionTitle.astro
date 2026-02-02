@@ -1,0 +1,62 @@
+---
+export interface Props {
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center' | 'right';
+}
+
+const { 
+  title, 
+  subtitle,
+  align = 'center' 
+} = Astro.props;
+---
+
+<div class={`section-title section-title--${align}`}>
+  <h2 class="section-title__heading">{title}</h2>
+  {subtitle && <p class="section-title__subtitle">{subtitle}</p>}
+</div>
+
+<style>
+  .section-title {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .section-title--left {
+    text-align: left;
+  }
+
+  .section-title--center {
+    text-align: center;
+  }
+
+  .section-title--right {
+    text-align: right;
+  }
+
+  .section-title__heading {
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--color-text-primary);
+    margin: 0 0 var(--spacing-sm);
+    font-family: var(--font-heading);
+  }
+
+  .section-title__subtitle {
+    font-size: 24px;
+    color: var(--color-text-primary);
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 768px) {
+    .section-title__heading {
+      font-size: 28px;
+    }
+
+    .section-title__subtitle {
+      font-size: 16px;
+    }
+  }
+</style>
+

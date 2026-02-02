@@ -1,0 +1,93 @@
+---
+export interface Props {
+  variant?: 'primary' | 'outline' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit' | 'reset';
+  href?: string;
+  class?: string;
+  id?: string;
+}
+
+const { 
+  variant = 'primary', 
+  size = 'md',
+  type = 'button',
+  href,
+  class: className = '',
+  id
+} = Astro.props;
+
+const baseClasses = `btn btn--${variant} btn--${size} ${className}`.trim();
+---
+
+{href ? (
+  <a href={href} class={baseClasses} id={id}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={baseClasses} id={id}>
+    <slot />
+  </button>
+)}
+
+<style>
+  .btn {
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-primary);
+  }
+
+  /* Variants */
+  .btn--primary {
+    background: var(--color-text-light);
+    color: var(--color-text-primary);
+  }
+
+  .btn--primary:hover {
+    background: #ECECECE5;
+  }
+
+  .btn--outline {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(4px);
+    color: var(--color-text-light);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .btn--outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--color-text-light);
+  }
+
+  .btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Sizes */
+  .btn--sm {
+    padding: 8px 20px;
+    font-size: var(--text-sm);
+  }
+
+  .btn--md {
+    padding: 12px var(--spacing-md);
+    font-size: var(--text-lg);
+  }
+
+  .btn--lg {
+    padding: 16px 40px;
+    font-size: var(--text-lg);
+  }
+</style>
+

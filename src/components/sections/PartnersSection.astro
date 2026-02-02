@@ -1,0 +1,261 @@
+---
+/**
+ * PartnersSection Component
+ * Integrations/partners section
+ * @component
+ */
+import kubeLogo from '../../assets/images/integrations/kubernetes.png';
+import terraformLogo from '../../assets/images/integrations/terraform.png';
+import grafanaLogo from '../../assets/images/integrations/grafana.png';
+import prometheusLogo from '../../assets/images/integrations/prometheus.png';
+import pulumiLogo from '../../assets/images/integrations/pulumi.png';
+import gitlabLogo from '../../assets/images/integrations/gitlab.png';
+import notionLogo from '../../assets/images/integrations/notion.png';
+import gcpLogo from '../../assets/images/integrations/googlecloud.png';
+import azureLogo from '../../assets/images/integrations/azure.png';
+import githubLogo from '../../assets/images/integrations/github.png';
+import elasticLogo from '../../assets/images/integrations/elastic.png';
+import datadogLogo from '../../assets/images/integrations/datadog.png';
+import nomadLogo from '../../assets/images/integrations/nomad.png';
+import confluenceLogo from '../../assets/images/integrations/confluence-logomark.png';
+import swarmLogo from '../../assets/images/integrations/swarm.png';
+import arrowIcon from '../../assets/icons/arrow-up-right.svg';
+import Badge from '../common/Badge.astro';
+import SectionTitle from '../common/SectionTitle.astro';
+
+const logosRow1 = [
+  { logo: kubeLogo, alt: 'Kubernetes' },
+  { logo: notionLogo, alt: 'Notion' },
+  { logo: pulumiLogo, alt: 'Pulumi' },
+  { logo: grafanaLogo, alt: 'Grafana' },
+  { logo: prometheusLogo, alt: 'Prometheus' },
+  { logo: terraformLogo, alt: 'Terraform' },
+  { logo: elasticLogo, alt: 'Elastic' },
+  { logo: datadogLogo, alt: 'Datadog' },
+];
+
+const logosRow2 = [
+  { logo: nomadLogo, alt: 'Nomad' },
+  { logo: confluenceLogo, alt: 'Confluence' },
+  { logo: swarmLogo, alt: 'Docker Swarm' },
+  { logo: gcpLogo, alt: 'Google Cloud' },
+  { logo: azureLogo, alt: 'Azure' },
+  { logo: gitlabLogo, alt: 'GitLab' },
+  { logo: githubLogo, alt: 'GitHub' },
+];
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = 'Built to plug right into your stack',
+  subtitle = "Connect your whole stack in an afternoon. Read access by default, write access when you're ready."
+} = Astro.props;
+---
+
+<section id="integrations" class="partners">
+  <div class="container">
+    <div class="partners__header">
+      <Badge label="Integrations" />
+      <SectionTitle title={title} subtitle={subtitle} align="center" />
+    </div>
+
+    <div class="partners__grid">
+      <div class="partners__row partners__row--1">
+        {logosRow1.map((item) => (
+          <div class="partners__logo-card">
+            <img src={item.logo.src} alt={item.alt} />
+          </div>
+        ))}
+      </div>
+      <div class="partners__row partners__row--2">
+        {logosRow2.map((item) => (
+          <div class="partners__logo-card">
+            <img src={item.logo.src} alt={item.alt} />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="partners__cta">
+      <span>See if Cleric is a fit </span>
+      <a href="#" class="partners__cta-link">
+        <span>for your stack</span>
+        <img src={arrowIcon.src} alt="" class="partners__cta-arrow" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners {
+    padding: var(--spacing-2xl) 0 var(--spacing-xl);
+    background: var(--color-text-light);
+    text-align: center;
+  }
+
+  .partners__header {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .partners__header :global(.badge) {
+    margin-bottom: 24px;
+  }
+
+  .partners__grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: 40px;
+    align-items: center;
+  }
+
+  .partners__row {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .partners__row--2 {
+    position: relative;
+    padding-left: 10px;
+  }
+
+  .partners__logo-card {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    background: #f7f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .partners__logo-card img {
+    max-width: var(--spacing-md);
+    max-height: var(--spacing-md);
+    object-fit: contain;
+  }
+
+  .partners__cta {
+    font-size: var(--text-sm);
+    color: #6b6b6b;
+    margin-top: 24px;
+  }
+
+  .partners__cta-link {
+    margin-left: 4px;
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .partners__cta-arrow {
+    width: 14px;
+    height: 14px;
+    filter: brightness(0);
+  }
+
+  @media (max-width: 1200px) {
+    .partners__grid {
+      margin: 0 auto;
+    }
+
+    .partners__row {
+      gap: 40px;
+    }
+
+    .partners__logo-card {
+      width: 64px;
+      height: 64px;
+    }
+
+    .partners__logo-card img {
+      max-width: 28px;
+      max-height: 28px;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .partners {
+      padding: var(--spacing-xl) 96px 60px 96px;
+    }
+
+    .partners__header {
+      text-align: left;
+    }
+
+    .partners__grid {
+      align-items: center;
+    }
+
+    .partners__row {
+      gap: var(--spacing-md);
+      justify-content: center;
+    }
+
+    .partners__row--2 {
+      padding-left: 0;
+    }
+
+    .partners__logo-card {
+      width: 64px;
+      height: 64px;
+    }
+
+    .partners__cta {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .partners {
+      padding: var(--spacing-xl) var(--spacing-sm);
+    }
+
+    .partners__header {
+      text-align: center;
+    }
+
+    .partners__grid {
+      display: grid;
+      grid-template-columns: repeat(5, 64px);
+      gap: var(--spacing-sm);
+      justify-content: center;
+      justify-items: center;
+    }
+
+    .partners__row {
+      display: contents;
+    }
+
+    .partners__row--1 .partners__logo-card:nth-child(n+6) {
+      grid-column: span 1;
+    }
+
+    .partners__row--2 {
+      padding-left: 0;
+    }
+
+    .partners__row--2 .partners__logo-card {
+      grid-column: span 1;
+    }
+
+    .partners__logo-card {
+      width: 64px;
+      height: 64px;
+    }
+
+    .partners__logo-card img {
+      max-width: 28px;
+      max-height: 28px;
+    }
+  }
+</style>
+

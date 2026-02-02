@@ -1,0 +1,128 @@
+---
+/**
+ * AboutSection Component
+ * About section showing how Cleric works
+ * @component
+ */
+import clericImage from '../../assets/images/meet-cleric/Cleric.png';
+import clericMobileImage from '../../assets/images/meet-cleric/Cleric_mobile.png';
+import SectionTitle from '../common/SectionTitle.astro';
+import Badge from '../common/Badge.astro';
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = 'Meet Cleric',
+  subtitle = 'Cleric investigates problems, surfaces answers, and learns from your engineers.'
+} = Astro.props;
+---
+
+<section id="meet-cleric" class="meet-cleric">
+  <div class="meet-cleric-container">
+    <div class="meet-cleric__header">
+      <Badge label="How it works" />
+      <SectionTitle title={title} subtitle={subtitle} align="center" />
+    </div>
+
+    <div class="how-card">
+      <img
+        src={clericImage.src}
+        alt="Cleric interface showing how it works"
+        class="how-image how-image-desktop"
+      />
+      <img
+        src={clericMobileImage.src}
+        alt="Cleric interface showing how it works"
+        class="how-image how-image-mobile"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .meet-cleric {
+    padding: 120px 0 160px;
+    background: linear-gradient(90deg, #f8f8f8 0%, #f7f9fa 100%);
+  }
+
+  .meet-cleric-container {
+    max-width: 1160px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 var(--spacing-md);
+  }
+
+  .meet-cleric__header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .meet-cleric__header :global(.badge) {
+    margin-bottom: 24px;
+  }
+
+  .meet-cleric__header .section-title__heading {
+    font-size: var(--text-xl);
+  }
+
+  .meet-cleric__header .section-title__subtitle {
+    font-size: var(--text-base);
+  }
+
+  .how-card {
+    margin: 0 auto;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .how-image {
+    display: block;
+    max-width: 95%;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .how-image-desktop {
+    display: block;
+  }
+
+  .how-image-mobile {
+    display: none;
+  }
+
+  @media (max-width: 992px) {
+    .how-image-desktop {
+      display: none !important;
+    }
+
+    .how-image-mobile {
+      display: block !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .meet-cleric {
+      padding: 80px var(--spacing-sm) 120px;
+    }
+
+    .meet-cleric-container {
+      padding: 0 var(--spacing-sm);
+    }
+
+    .section-title {
+      font-size: 32px;
+    }
+
+    .how-image {
+      max-height: 600px;
+      max-width: 100%;
+    }
+  }
+</style>
+
