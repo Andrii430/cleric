@@ -50,7 +50,8 @@ const baseClasses = `btn btn--${variant} btn--${size} ${className}`.trim();
     color: var(--color-text-primary);
   }
 
-  .btn--primary:hover {
+  .btn--primary:hover,
+  .btn--primary:focus-visible {
     background: #ECECECE5;
   }
 
@@ -61,7 +62,8 @@ const baseClasses = `btn btn--${variant} btn--${size} ${className}`.trim();
     border: 1px solid var(--color-border-light);
   }
 
-  .btn--outline:hover {
+  .btn--outline:hover,
+  .btn--outline:focus-visible {
     background: rgba(255, 255, 255, 0.12);
   }
 
@@ -70,7 +72,8 @@ const baseClasses = `btn btn--${variant} btn--${size} ${className}`.trim();
     color: var(--color-text-light);
   }
 
-  .btn--ghost:hover {
+  .btn--ghost:hover,
+  .btn--ghost:focus-visible {
     background: rgba(255, 255, 255, 0.05);
   }
 

@@ -35,5 +35,11 @@ const { href = '#', iconColor = 'white', class: className = '' } = Astro.props;
   .link-with-icon[data-icon-color="black"] .link-with-icon__arrow {
     filter: brightness(0);
   }
+
+  .link-with-icon:focus-visible {
+    outline: 2px solid #C29CF1;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 </style>
 

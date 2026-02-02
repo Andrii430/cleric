@@ -124,7 +124,8 @@ export interface Props {}
     transition: color var(--transition-base);
   }
 
-  .footer__column-links a:hover {
+  .footer__column-links a:hover,
+  .footer__column-links a:focus-visible {
     color: #C29CF1;
   }
 
@@ -149,7 +150,8 @@ export interface Props {}
     transition: opacity var(--transition-base);
   }
 
-  .footer__social-link:hover {
+  .footer__social-link:hover,
+  .footer__social-link:focus-visible {
     opacity: 0.7;
   }
 

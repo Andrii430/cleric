@@ -96,7 +96,8 @@ export interface Props {}
     color: var(--color-text-primary);
   }
 
-  .header__link:hover {
+  .header__link:hover,
+  .header__link:focus-visible {
     color: #C29CF1;
   }
 
@@ -115,7 +116,8 @@ export interface Props {}
     border-bottom-color: var(--color-text-primary);
   }
 
-  .header__link:hover .header__chevron {
+  .header__link:hover .header__chevron,
+  .header__link:focus-visible .header__chevron {
     border-left-color: #C29CF1;
     border-bottom-color: #C29CF1;
   }
@@ -207,8 +209,11 @@ export interface Props {}
     }
 
     .header__nav .btn:hover,
+    .header__nav .btn:focus-visible,
     .header__nav .btn--outline:hover,
-    .header__nav #try-it-out-btn:hover {
+    .header__nav .btn--outline:focus-visible,
+    .header__nav #try-it-out-btn:hover,
+    .header__nav #try-it-out-btn:focus-visible {
       background: rgba(49, 49, 49, 0.9) !important;
       color: var(--color-text-light) !important;
     }
@@ -232,7 +237,8 @@ export interface Props {}
     backdrop-filter: none !important;
   }
 
-  .header.scrolled .header__nav .btn--outline:hover {
+  .header.scrolled .header__nav .btn--outline:hover,
+  .header.scrolled .header__nav .btn--outline:focus-visible {
     background: rgba(49, 49, 49, 0.9) !important;
     color: var(--color-text-light) !important;
   }
